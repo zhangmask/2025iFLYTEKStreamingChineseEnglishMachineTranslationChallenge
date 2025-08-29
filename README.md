@@ -1,0 +1,2 @@
+# 2025iFLYTEKStreamingChineseEnglishMachineTranslationChallenge
+2025讯飞流式中英机器翻译挑战赛
