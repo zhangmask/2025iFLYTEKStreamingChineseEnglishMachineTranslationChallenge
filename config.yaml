@@ -1,0 +1,54 @@
+# 流式中英机器翻译挑战赛 - 配置文件
+
+# 模型配置
+model:
+  name: "Helsinki-NLP/opus-mt-zh-en"
+  max_length: 512
+  num_beams: 4
+  temperature: 1.0
+  do_sample: false
+  early_stopping: true
+  
+# 策略配置
+strategy:
+  wait_k: 3
+  adaptive_k: true
+  min_k: 1
+  max_k: 8
+  force_translate_threshold: 50  # 累积文本超过此长度强制翻译
+  sentence_end_markers: ["。", "！", "？", ".", "!", "?"]
+  
+# 优化配置
+optimization:
+  use_cache: true
+  cache_size: 10000
+  quantization: true
+  jit_compile: false  # 暂时关闭，避免兼容性问题
+  batch_size: 1
+  use_gpu: true
+  
+# 性能指标配置
+metrics:
+  lambda_weight: 0.7  # BLEU和延迟的权重平衡
+  target_bleu: 25.0   # 目标BLEU分数
+  max_latency_ms: 500 # 最大允许延迟(毫秒)
+  performance_window: 10  # 性能统计窗口大小
+  
+# 自适应调优配置
+adaptive:
+  enable_auto_tuning: true
+  latency_tolerance: 0.8  # 延迟容忍度
+  bleu_improvement_threshold: 0.5  # BLEU改进阈值
+  adjustment_frequency: 5  # 每5次翻译调整一次参数
+  
+# 缓存配置
+cache:
+  enable_prefix_cache: true
+  prefix_min_length: 3
+  similarity_threshold: 0.9
+  
+# 日志配置
+logging:
+  enable_performance_log: true
+  log_level: "INFO"
+  save_metrics: true
